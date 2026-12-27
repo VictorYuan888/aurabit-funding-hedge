@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+bin/
+practice-*/
+out/
+out-spot-pair/
+out-spot-pair-*/
+out-spot-basket/
+out-spot-basket-*/
+.env
+*.key
+.DS_Store

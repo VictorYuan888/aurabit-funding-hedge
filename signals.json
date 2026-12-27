@@ -1,0 +1,1107 @@
+{
+"asof_ms": 1798377954507,
+"season_end_ms": null,
+"rates": {
+"binance:1000PEPEUSDT": [
+-0.00120807,
+-0.0006783,
+-2.89e-05
+],
+"binance:1000SHIBUSDT": [
+6.542e-05,
+-7.283e-05,
+9.961e-05
+],
+"binance:4USDT": [
+0.00097114,
+0.00076645,
+0.00085847
+],
+"binance:AAPLUSDT": [
+0.0,
+5.7e-07,
+8.899e-05
+],
+"binance:AAVEUSDT": [
+1.045e-05,
+3.69e-06,
+7.844e-05
+],
+"binance:ADAUSDT": [
+-0.00018031,
+-0.00014178,
+6.1e-05
+],
+"binance:AEROUSDT": [
+0.00025892,
+0.00024461,
+0.00027242
+],
+"binance:AIGENSYNUSDT": [
+-0.0037062,
+-0.00159928,
+0.00025959
+],
+"binance:AIOTUSDT": [
+0.00022601,
+0.00046114,
+0.00098438
+],
+"binance:AKEUSDT": [
+0.00036512,
+0.00050471,
+0.00062142
+],
+"binance:ALGOUSDT": [
+4.832e-05,
+-4.533e-05,
+-7.699e-05
+],
+"binance:ALLOUSDT": [
+0.00041678,
+0.00036685,
+0.00028487
+],
+"binance:ALTUSDT": [
+0.00029071,
+0.00024719,
+0.00020275
+],
+"binance:ANTUSDT": [
+0.0,
+-0.00047441,
+-0.00060483
+],
+"binance:API3USDT": [
+-0.00024598,
+5.507e-05,
+0.00014596
+],
+"binance:APTUSDT": [
+-1.206e-05,
+-1.1e-06,
+-2.132e-05
+],
+"binance:ARBUSDT": [
+-8.384e-05,
+-5.672e-05,
+0.00013364
+],
+"binance:ASTERUSDT": [
+0.00029821,
+0.00029716,
+0.0003
+],
+"binance:ATUSDT": [
+-0.00327556,
+-0.0013034,
+-0.00020942
+],
+"binance:AVAXUSDT": [
+0.00011283,
+3.088e-05,
+0.000118
+],
+"binance:BARDUSDT": [
+-0.00378069,
+-0.00702381,
+-0.04078178
+],
+"binance:BCHUSDT": [
+3.074e-05,
+1.854e-05,
+-0.00010328
+],
+"binance:BEAMXUSDT": [
+0.00049154,
+0.00040655,
+0.00074624
+],
+"binance:BEATUSDT": [
+0.00065652,
+0.0005882,
+0.00069103
+],
+"binance:BELUSDT": [
+0.00026388,
+0.0002826,
+0.00028602
+],
+"binance:BIGTIMEUSDT": [
+-0.01959076,
+-0.01110258,
+-0.00171751
+],
+"binance:BIRBUSDT": [
+0.0003,
+0.0003,
+0.00034783
+],
+"binance:BLESSUSDT": [
+0.0003,
+0.00029412,
+0.0001921
+],
+"binance:BNBUSDT": [
+0.00017011,
+0.00016415,
+0.00015739
+],
+"binance:BTCUSDT": [
+0.00020093,
+0.00018523,
+0.00015151
+],
+"binance:BTWUSDT": [
+-0.0809257,
+-0.06187487,
+-0.04506323
+],
+"binance:BZUSDT": [
+0.0,
+2.536e-05,
+2.671e-05
+],
+"binance:CAPUSDT": [
+0.00262384,
+0.00244831,
+0.00176592
+],
+"binance:CATIUSDT": [
+0.00021656,
+0.00026424,
+0.00033779
+],
+"binance:CCUSDT": [
+-0.00094338,
+-0.0012475,
+-0.0005156
+],
+"binance:CFGUSDT": [
+-0.00209756,
+-0.00229174,
+-0.01545802
+],
+"binance:CHIPUSDT": [
+0.0003,
+0.0003,
+0.00029413
+],
+"binance:CKBUSDT": [
+-0.00106082,
+-0.00173773,
+-0.002483
+],
+"binance:CLUSDT": [
+0.0,
+0.0,
+0.0
+],
+"binance:COINUSDT": [
+-0.00016268,
+2.658e-05,
+2.632e-05
+],
+"binance:COLLECTUSDT": [
+0.00089509,
+0.0007329,
+0.00089166
+],
+"binance:COWUSDT": [
+-0.00110869,
+-0.00030625,
+0.00025988
+],
+"binance:CRCLUSDT": [
+2.692e-05,
+0.00014021,
+0.00019975
+],
+"binance:CRVUSDT": [
+0.00016267,
+9.557e-05,
+0.00016886
+],
+"binance:DASHUSDT": [
+0.00022155,
+0.00021717,
+0.00026864
+],
+"binance:DIAUSDT": [
+-0.023773,
+-0.04662011,
+0.00026506
+],
+"binance:DOGEUSDT": [
+0.00022035,
+0.00019521,
+0.00019815
+],
+"binance:DOSUSDT": [
+0.00040702,
+-0.00073239,
+0.00115233
+],
+"binance:DOTUSDT": [
+-0.0001622,
+-0.00015841,
+-7.847e-05
+],
+"binance:DYMUSDT": [
+-0.01413173,
+-0.00589998,
+0.00036247
+],
+"binance:EDENUSDT": [
+-0.00173724,
+-0.00399617,
+-0.01696808
+],
+"binance:ENAUSDT": [
+0.00024483,
+0.00020171,
+0.00024003
+],
+"binance:ETCUSDT": [
+0.00015852,
+0.00014098,
+4.388e-05
+],
+"binance:ETHFIUSDT": [
+0.0003,
+0.00027188,
+0.0002961
+],
+"binance:ETHUSDT": [
+0.00010531,
+0.00013208,
+0.00015532
+],
+"binance:EULUSDT": [
+-0.00151957,
+-0.00166339,
+-0.00777809
+],
+"binance:EVAAUSDT": [
+0.00073302,
+0.00049713,
+0.00028674
+],
+"binance:EWYUSDT": [
+0.0,
+0.00027301,
+-0.01677153
+],
+"binance:FARTCOINUSDT": [
+0.0003,
+0.0003,
+0.0001989
+],
+"binance:FETUSDT": [
+-0.0001551,
+-0.00055123,
+0.00012035
+],
+"binance:FIGHTUSDT": [
+0.00096358,
+0.00071031,
+0.00183046
+],
+"binance:FILUSDT": [
+0.00014661,
+0.00015718,
+5.46e-06
+],
+"binance:FOGOUSDT": [
+0.00023798,
+0.00026213,
+0.00032324
+],
+"binance:FRAXUSDT": [
+0.00029594,
+0.00016711,
+-0.00292345
+],
+"binance:GALAUSDT": [
+-0.00617227,
+-0.00349938,
+-0.00046571
+],
+"binance:GOOGLUSDT": [
+2.815e-05,
+0.00019494,
+0.0001669
+],
+"binance:GUNUSDT": [
+0.00029805,
+0.00032228,
+0.00058765
+],
+"binance:GWEIUSDT": [
+0.00069852,
+0.00064588,
+0.00071582
+],
+"binance:HANAUSDT": [
+0.0015727,
+0.00162847,
+0.00270536
+],
+"binance:HBARUSDT": [
+0.00019933,
+5.902e-05,
+1.052e-05
+],
+"binance:HOMEUSDT": [
+0.00095294,
+0.0007777,
+0.00020831
+],
+"binance:HYPERUSDT": [
+-0.0003811,
+-4.01e-06,
+0.00024239
+],
+"binance:HYPEUSDT": [
+0.00028027,
+0.00028082,
+0.00024914
+],
+"binance:ICNTUSDT": [
+-0.00100961,
+-0.00026097,
+0.00035321
+],
+"binance:ICPUSDT": [
+3.952e-05,
+0.00010098,
+0.00015805
+],
+"binance:IDOLUSDT": [
+0.00177751,
+0.00174738,
+0.00195867
+],
+"binance:IDUSDT": [
+-0.02118681,
+-0.00897023,
+-0.00013636
+],
+"binance:INITUSDT": [
+0.0003,
+-0.01095014,
+-0.00319282
+],
+"binance:INJUSDT": [
+4.317e-05,
+8.93e-06,
+-0.00037672
+],
+"binance:JELLYJELLYUSDT": [
+0.00182321,
+-0.00145953,
+0.00271941
+],
+"binance:JOEUSDT": [
+-2.978e-05,
+0.00014425,
+-0.0002903
+],
+"binance:KORUUSDT": [
+-0.00171975,
+-0.00078545,
+0.0002424
+],
+"binance:LINKUSDT": [
+0.00011197,
+0.00018017,
+0.00025847
+],
+"binance:LITUSDT": [
+0.0003,
+0.0003,
+0.0003
+],
+"binance:LTCUSDT": [
+6.125e-05,
+0.0001482,
+0.00012262
+],
+"binance:MAGMAUSDT": [
+0.00116443,
+0.00067458,
+0.0003
+],
+"binance:MEMEUSDT": [
+-0.00120625,
+-0.00483689,
+-0.0169647
+],
+"binance:METAUSDT": [
+0.0,
+4.47e-06,
+-6.21e-05
+],
+"binance:MEUSDT": [
+-0.01830872,
+-0.00779751,
+0.00011844
+],
+"binance:MIRAUSDT": [
+-0.00446022,
+-0.0103253,
+-0.01629088
+],
+"binance:MMTUSDT": [
+0.0003,
+-0.00215514,
+-0.00099336
+],
+"binance:MONUSDT": [
+8.83e-05,
+-0.0001476,
+1.402e-05
+],
+"binance:MOVEUSDT": [
+-0.04070835,
+-0.0173911,
+5.984e-05
+],
+"binance:MSTRUSDT": [
+-4.59e-05,
+-6.38e-06,
+7.86e-06
+],
+"binance:MUUSDT": [
+2.013e-05,
+6.527e-05,
+7.54e-06
+],
+"binance:NEARUSDT": [
+0.0002797,
+0.00025111,
+0.00025626
+],
+"binance:NIGHTUSDT": [
+5.421e-05,
+0.0001826,
+5.879e-05
+],
+"binance:NOTUSDT": [
+-0.00368598,
+-0.00478804,
+-0.00987874
+],
+"binance:NVDAUSDT": [
+4.4e-07,
+3.3e-05,
+0.00016444
+],
+"binance:ONDOUSDT": [
+-0.00060595,
+-0.00098522,
+7.109e-05
+],
+"binance:OPUSDT": [
+0.00026196,
+-0.00010667,
+9.818e-05
+],
+"binance:ORCAUSDT": [
+-0.0038694,
+-0.00148688,
+0.00027401
+],
+"binance:OUSDT": [
+-0.01056215,
+-0.02499605,
+-0.02961747
+],
+"binance:PENGUUSDT": [
+0.00027301,
+0.000191,
+0.00024232
+],
+"binance:PIEVERSEUSDT": [
+0.00103229,
+0.00119339,
+0.00177065
+],
+"binance:PIPPINUSDT": [
+0.00069018,
+0.00046722,
+0.00037336
+],
+"binance:PIXELUSDT": [
+-0.00213635,
+-0.00074415,
+0.00026678
+],
+"binance:PLAYUSDT": [
+0.0022125,
+0.00330514,
+0.00222742
+],
+"binance:PONSUSDT": [
+0.00032879,
+0.00029931,
+0.0002908
+],
+"binance:POWERUSDT": [
+0.00131007,
+0.00112717,
+0.00103671
+],
+"binance:PROMUSDT": [
+0.00085534,
+0.00083567,
+0.00055077
+],
+"binance:PUMPUSDT": [
+0.0003,
+0.0003,
+0.00028261
+],
+"binance:QNTUSDT": [
+0.00023594,
+0.00024136,
+0.0002086
+],
+"binance:QQQUSDT": [
+2.97e-06,
+-0.00022298,
+3.555e-05
+],
+"binance:RECALLUSDT": [
+0.0003829,
+0.00196102,
+0.00132329
+],
+"binance:RIVERUSDT": [
+0.00102759,
+0.00087661,
+0.00064317
+],
+"binance:SAHARAUSDT": [
+-0.01635559,
+-0.00697535,
+0.00019242
+],
+"binance:SAMSUNGUSDT": [
+0.0,
+0.00035359,
+0.00031751
+],
+"binance:SKHYNIXUSDT": [
+-2.326e-05,
+0.00029376,
+0.00019545
+],
+"binance:SKHYUSDT": [
+0.0,
+0.0,
+1.764e-05
+],
+"binance:SKYAIUSDT": [
+0.00054133,
+0.00043714,
+0.00070939
+],
+"binance:SNDKUSDT": [
+3.15e-06,
+0.0001256,
+6.754e-05
+],
+"binance:SOLUSDT": [
+0.00017882,
+0.00017639,
+0.00014115
+],
+"binance:SOXLUSDT": [
+0.0,
+-4.782e-05,
+5.211e-05
+],
+"binance:SOXSUSDT": [
+-0.00049178,
+-0.00023894,
+-2.959e-05
+],
+"binance:SPCXUSDT": [
+0.0,
+0.0,
+0.0
+],
+"binance:SPYUSDT": [
+0.0,
+9.54e-06,
+-0.00037539
+],
+"binance:STRKUSDT": [
+0.00013447,
+-0.00021778,
+-0.00180148
+],
+"binance:SUIUSDT": [
+1.697e-05,
+2.325e-05,
+-7.449e-05
+],
+"binance:SUPERUSDT": [
+-0.00966035,
+-0.0039747,
+0.00020953
+],
+"binance:SYNUSDT": [
+0.00114942,
+0.00115742,
+0.00058941
+],
+"binance:TAOUSDT": [
+0.00016464,
+0.00020639,
+0.00022718
+],
+"binance:TIAUSDT": [
+0.00015817,
+0.00018666,
+9.678e-05
+],
+"binance:TQQQUSDT": [
+0.0,
+-0.00033899,
+-3.536e-05
+],
+"binance:TRUMPUSDT": [
+-0.00063466,
+-0.00130466,
+-0.00087769
+],
+"binance:TRUTHUSDT": [
+0.00159651,
+0.00160898,
+0.00299801
+],
+"binance:TRXUSDT": [
+0.0001205,
+0.00012212,
+0.0001648
+],
+"binance:TSLAUSDT": [
+0.0,
+0.0,
+1.26e-06
+],
+"binance:TUSDT": [
+-0.00813378,
+-0.00350448,
+-8.745e-05
+],
+"binance:UNIUSDT": [
+0.00028325,
+0.00025252,
+0.00021874
+],
+"binance:USELESSUSDT": [
+0.0003,
+0.00046561,
+0.00018258
+],
+"binance:VANAUSDT": [
+-0.00071565,
+-0.00021011,
+-0.00051905
+],
+"binance:VVVUSDT": [
+0.00025337,
+0.00069479,
+0.00049293
+],
+"binance:WETUSDT": [
+-0.01095736,
+-0.00531078,
+0.00090259
+],
+"binance:WLDUSDT": [
+-0.00020485,
+-0.00040587,
+-0.00046309
+],
+"binance:WLFIUSDT": [
+-0.00032074,
+-0.00131628,
+-0.001073
+],
+"binance:XAGUSDT": [
+0.0,
+0.00013269,
+0.00012708
+],
+"binance:XAIUSDT": [
+0.00010573,
+0.00021674,
+0.0003
+],
+"binance:XAUUSDT": [
+2.402e-05,
+0.00013035,
+4.344e-05
+],
+"binance:XLMUSDT": [
+0.00018317,
+-2.513e-05,
+8.88e-06
+],
+"binance:XMRUSDT": [
+0.0003,
+0.0003,
+0.00010327
+],
+"binance:XPLUSDT": [
+0.00029876,
+0.00023302,
+0.00028701
+],
+"binance:XRPUSDT": [
+0.00023442,
+0.000208,
+0.00012528
+],
+"binance:ZECUSDT": [
+0.0003,
+0.00023841,
+0.00026876
+],
+"binance:ZILUSDT": [
+0.00012553,
+0.00027339,
+0.00039013
+],
+"binance:ZKCUSDT": [
+-0.00628642,
+-0.00352892,
+-0.00019383
+],
+"binance:ZROUSDT": [
+0.0002708,
+0.00025674,
+0.00028104
+],
+"binance:我踏马来了USDT": [
+0.00110745,
+0.00103639,
+0.00064936
+],
+"binance:龙虾USDT": [
+0.00028441,
+0.00081519,
+0.00107165
+],
+"hyperliquid:BTC": [
+0.0002633,
+0.00024412,
+0.00019347
+],
+"hyperliquid:ETH": [
+9.667e-05,
+0.00015974,
+0.00022561
+],
+"hyperliquid:HYPE": [
+0.00029953,
+0.00027673,
+0.00023954
+],
+"hyperliquid:INIT": [
+-0.10215028,
+-0.08636793,
+-0.00599131
+],
+"hyperliquid:LIT": [
+0.00029985,
+0.00029985,
+-0.00024497
+],
+"hyperliquid:NEAR": [
+0.0003,
+0.00027067,
+0.00027387
+],
+"hyperliquid:PUMP": [
+0.00031198,
+0.00031558,
+0.00029901
+],
+"hyperliquid:SOL": [
+7.419e-05,
+0.00014353,
+0.00017861
+],
+"hyperliquid:STRK": [
+-0.00017287,
+-0.00024852,
+-0.00159383
+],
+"hyperliquid:TAO": [
+0.00025664,
+0.00026785,
+0.0002144
+],
+"hyperliquid:UNI": [
+0.00029985,
+0.00020597,
+0.00018707
+],
+"hyperliquid:VVV": [
+0.00027281,
+0.00028144,
+0.00031488
+],
+"hyperliquid:WLD": [
+-0.0003453,
+-0.00049842,
+-0.00031133
+],
+"hyperliquid:XMR": [
+-0.00012353,
+0.00013403,
+-0.00026494
+],
+"hyperliquid:XRP": [
+5.138e-05,
+8.337e-05,
+6.575e-05
+],
+"hyperliquid:ZEC": [
+0.00035404,
+0.00039515,
+0.00027062
+],
+"hyperliquid:kPEPE": [
+-0.00093853,
+-0.00059685,
+-4.079e-05
+],
+"hyperliquid:xyz:ANT": [
+-4.753e-05,
+-0.00032697,
+-0.00048658
+],
+"hyperliquid:xyz:BRENTOIL": [
+0.00010853,
+0.00010996,
+7.224e-05
+],
+"hyperliquid:xyz:CL": [
+0.00010594,
+0.00010208,
+0.00011208
+],
+"hyperliquid:xyz:COIN": [
+-6.943e-05,
+9.296e-05,
+0.00021307
+],
+"hyperliquid:xyz:EWY": [
+-2.311e-05,
+5.192e-05,
+-0.00776959
+],
+"hyperliquid:xyz:GOOGL": [
+7.461e-05,
+0.00015406,
+0.00020453
+],
+"hyperliquid:xyz:KORU": [
+-0.00187016,
+-0.00149687,
+-0.00056019
+],
+"hyperliquid:xyz:NVDA": [
+8.133e-05,
+0.00012133,
+0.00020446
+],
+"hyperliquid:xyz:SMSN": [
+-1.397e-05,
+-0.00087806,
+0.00046878
+],
+"hyperliquid:xyz:SOXL": [
+-6.885e-05,
+-8.953e-05,
+-0.00013552
+],
+"hyperliquid:xyz:SP500": [
+7.746e-05,
+-1.528e-05,
+6.051e-05
+],
+"hyperliquid:xyz:XYZ100": [
+4.383e-05,
+-0.00012086,
+4.891e-05
+]
+},
+"hours": {
+"binance:1000PEPEUSDT": 8,
+"binance:1000SHIBUSDT": 8,
+"binance:4USDT": 4,
+"binance:AAPLUSDT": 8,
+"binance:AAVEUSDT": 8,
+"binance:ADAUSDT": 8,
+"binance:AEROUSDT": 4,
+"binance:AIGENSYNUSDT": 4,
+"binance:AIOTUSDT": 4,
+"binance:AKEUSDT": 4,
+"binance:ALGOUSDT": 8,
+"binance:ALLOUSDT": 4,
+"binance:ALTUSDT": 4,
+"binance:ANTUSDT": 8,
+"binance:API3USDT": 4,
+"binance:APTUSDT": 8,
+"binance:ARBUSDT": 8,
+"binance:ASTERUSDT": 4,
+"binance:ATUSDT": 4,
+"binance:AVAXUSDT": 8,
+"binance:BARDUSDT": 4,
+"binance:BCHUSDT": 8,
+"binance:BEAMXUSDT": 4,
+"binance:BEATUSDT": 4,
+"binance:BELUSDT": 8,
+"binance:BIGTIMEUSDT": 1,
+"binance:BIRBUSDT": 4,
+"binance:BLESSUSDT": 4,
+"binance:BNBUSDT": 8,
+"binance:BTCUSDT": 8,
+"binance:BTWUSDT": 1,
+"binance:BZUSDT": 4,
+"binance:CAPUSDT": 4,
+"binance:CATIUSDT": 4,
+"binance:CCUSDT": 4,
+"binance:CFGUSDT": 4,
+"binance:CHIPUSDT": 4,
+"binance:CKBUSDT": 8,
+"binance:CLUSDT": 4,
+"binance:COINUSDT": 8,
+"binance:COLLECTUSDT": 4,
+"binance:COWUSDT": 4,
+"binance:CRCLUSDT": 8,
+"binance:CRVUSDT": 8,
+"binance:DASHUSDT": 8,
+"binance:DIAUSDT": 1,
+"binance:DOGEUSDT": 8,
+"binance:DOSUSDT": 4,
+"binance:DOTUSDT": 8,
+"binance:DYMUSDT": 1,
+"binance:EDENUSDT": 4,
+"binance:ENAUSDT": 4,
+"binance:ETCUSDT": 8,
+"binance:ETHFIUSDT": 4,
+"binance:ETHUSDT": 8,
+"binance:EULUSDT": 4,
+"binance:EVAAUSDT": 4,
+"binance:EWYUSDT": 8,
+"binance:FARTCOINUSDT": 4,
+"binance:FETUSDT": 8,
+"binance:FIGHTUSDT": 4,
+"binance:FILUSDT": 8,
+"binance:FOGOUSDT": 4,
+"binance:FRAXUSDT": 4,
+"binance:GALAUSDT": 8,
+"binance:GOOGLUSDT": 8,
+"binance:GUNUSDT": 4,
+"binance:GWEIUSDT": 4,
+"binance:HANAUSDT": 4,
+"binance:HBARUSDT": 8,
+"binance:HOMEUSDT": 4,
+"binance:HYPERUSDT": 4,
+"binance:HYPEUSDT": 4,
+"binance:ICNTUSDT": 4,
+"binance:ICPUSDT": 8,
+"binance:IDOLUSDT": 4,
+"binance:IDUSDT": 4,
+"binance:INITUSDT": 4,
+"binance:INJUSDT": 8,
+"binance:JELLYJELLYUSDT": 4,
+"binance:JOEUSDT": 8,
+"binance:KORUUSDT": 1,
+"binance:LINKUSDT": 8,
+"binance:LITUSDT": 4,
+"binance:LTCUSDT": 8,
+"binance:MAGMAUSDT": 4,
+"binance:MEMEUSDT": 4,
+"binance:METAUSDT": 8,
+"binance:MEUSDT": 4,
+"binance:MIRAUSDT": 4,
+"binance:MMTUSDT": 4,
+"binance:MONUSDT": 4,
+"binance:MOVEUSDT": 1,
+"binance:MSTRUSDT": 8,
+"binance:MUUSDT": 8,
+"binance:NEARUSDT": 8,
+"binance:NIGHTUSDT": 4,
+"binance:NOTUSDT": 4,
+"binance:NVDAUSDT": 8,
+"binance:ONDOUSDT": 4,
+"binance:OPUSDT": 8,
+"binance:ORCAUSDT": 4,
+"binance:OUSDT": 1,
+"binance:PENGUUSDT": 4,
+"binance:PIEVERSEUSDT": 4,
+"binance:PIPPINUSDT": 4,
+"binance:PIXELUSDT": 4,
+"binance:PLAYUSDT": 4,
+"binance:PONSUSDT": 4,
+"binance:POWERUSDT": 4,
+"binance:PROMUSDT": 4,
+"binance:PUMPUSDT": 4,
+"binance:QNTUSDT": 8,
+"binance:QQQUSDT": 8,
+"binance:RECALLUSDT": 4,
+"binance:RIVERUSDT": 4,
+"binance:SAHARAUSDT": 4,
+"binance:SAMSUNGUSDT": 4,
+"binance:SKHYNIXUSDT": 4,
+"binance:SKHYUSDT": 8,
+"binance:SKYAIUSDT": 4,
+"binance:SNDKUSDT": 8,
+"binance:SOLUSDT": 8,
+"binance:SOXLUSDT": 1,
+"binance:SOXSUSDT": 1,
+"binance:SPCXUSDT": 8,
+"binance:SPYUSDT": 8,
+"binance:STRKUSDT": 4,
+"binance:SUIUSDT": 8,
+"binance:SUPERUSDT": 4,
+"binance:SYNUSDT": 4,
+"binance:TAOUSDT": 4,
+"binance:TIAUSDT": 4,
+"binance:TQQQUSDT": 8,
+"binance:TRUMPUSDT": 4,
+"binance:TRUTHUSDT": 4,
+"binance:TRXUSDT": 8,
+"binance:TSLAUSDT": 8,
+"binance:TUSDT": 4,
+"binance:UNIUSDT": 8,
+"binance:USELESSUSDT": 4,
+"binance:VANAUSDT": 4,
+"binance:VVVUSDT": 4,
+"binance:WETUSDT": 4,
+"binance:WLDUSDT": 8,
+"binance:WLFIUSDT": 4,
+"binance:XAGUSDT": 4,
+"binance:XAIUSDT": 4,
+"binance:XAUUSDT": 4,
+"binance:XLMUSDT": 8,
+"binance:XMRUSDT": 8,
+"binance:XPLUSDT": 4,
+"binance:XRPUSDT": 8,
+"binance:ZECUSDT": 8,
+"binance:ZILUSDT": 4,
+"binance:ZKCUSDT": 4,
+"binance:ZROUSDT": 4,
+"binance:我踏马来了USDT": 4,
+"binance:龙虾USDT": 4
+}
+}
