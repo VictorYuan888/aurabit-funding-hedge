@@ -29,6 +29,7 @@ DUAL_CAP = D("0.01")  # 双空每边占净值上限
 DUAL_MIN_VOLUME = D(5_000_000)
 DUAL_DRAG = D(1)  # 每天调平的估计成本，bp
 MAX_BASIS = D("0.02")
+DEEP_BOOK = 10  # 卖一不少于下单额的这么多倍才算稳；不稳的现货腿每小时最多做一条，否则一条不成交就整笔被拒
 ASK_SHARE = D("0.5")  # 每次最多吃卖一数量的一半，防止成交前盘口变薄导致整笔被拒
 MIN_TRADE = D(500)
 DD_STOP, DD_HALF, DD_FLAT = D("0.028"), D("0.028"), D("0.029")
@@ -375,21 +376,29 @@ def grow(signals, now, book, groups, target, pairs, equity, used):
             plan[p] = plan.get(p, D(0)) + extra
             load[u] = load.get(u, D(0)) + extra
             room -= extra
+    steps, risky = [], []
     for _net, lk, sk, u in ranked:
-        lg, s, p = book[lk], book[sk], (u, lk)
-        pl, ps = num(lg, "price"), num(s, "price")
-        held = target.get(p, D(0))
-        step = min(plan[p], (held * ps + plan[p]) / SLICES)
+        lg, p = book[lk], (u, lk)
+        ps = num(book[sk], "price")
+        step = min(plan[p], (target.get(p, D(0)) * ps + plan[p]) / SLICES)
         if lg.get("market") == "spot":
             step = min(step, volume(lg) / 14_400 * D("0.98"))
             if "ask_size" in lg:
-                step = min(step, num(lg, "ask_size") * ps * ASK_SHARE)
-        if step < MIN_TRADE:
-            continue
+                ask = num(lg, "ask_size") * ps
+                step = min(step, ask * ASK_SHARE)
+                if step >= MIN_TRADE and ask < step * DEEP_BOOK:
+                    risky.append((step, lk, sk, p))
+                    continue
+        if step >= MIN_TRADE:
+            steps.append((step, lk, sk, p))
+    if risky:
+        steps.append(max(risky))
+    for step, lk, sk, p in steps:
+        pl, ps = num(book[lk], "price"), num(book[sk], "price")
         add = (step / max(pl, ps)).quantize(Q, ROUND_DOWN)
         if add <= 0:
             continue
-        target[p] = held + add
+        target[p] = target.get(p, D(0)) + add
         pairs[p] = (lk, sk)
         used += add * (pl + ps)
     return used
