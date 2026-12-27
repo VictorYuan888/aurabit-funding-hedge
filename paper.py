@@ -29,6 +29,7 @@ DUAL_CAP = D("0.01")  # 双空每边占净值上限
 DUAL_MIN_VOLUME = D(5_000_000)
 DUAL_DRAG = D(1)  # 每天调平的估计成本，bp
 MAX_BASIS = D("0.02")
+ASK_SHARE = D("0.5")  # 每次最多吃卖一数量的一半，防止成交前盘口变薄导致整笔被拒
 MIN_TRADE = D(500)
 DD_STOP, DD_HALF, DD_FLAT = D("0.028"), D("0.028"), D("0.029")
 SIGNAL_TTL_MS = 35 * 86_400_000  # 历史只作否决参考，覆盖整个赛程
@@ -382,7 +383,7 @@ def grow(signals, now, book, groups, target, pairs, equity, used):
         if lg.get("market") == "spot":
             step = min(step, volume(lg) / 14_400 * D("0.98"))
             if "ask_size" in lg:
-                step = min(step, num(lg, "ask_size") * ps * D("0.98"))
+                step = min(step, num(lg, "ask_size") * ps * ASK_SHARE)
         if step < MIN_TRADE:
             continue
         add = (step / max(pl, ps)).quantize(Q, ROUND_DOWN)
