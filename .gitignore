@@ -4,6 +4,8 @@ __pycache__/
 bin/
 practice-*/
 out/
+out-*/
+.aa-practice-*/
 out-spot-pair/
 out-spot-pair-*/
 out-spot-basket/

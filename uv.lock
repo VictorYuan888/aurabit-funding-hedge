@@ -3,15 +3,15 @@ requires-python = ">=3.12"
 
 [[package]]
 name = "aa-sdk"
-version = "0.2.8"
-source = { url = "https://arena-dl.aurabitcapital.space/sdk/aa_sdk-0.2.8-py3-none-any.whl" }
-wheels = [{ url = "https://arena-dl.aurabitcapital.space/sdk/aa_sdk-0.2.8-py3-none-any.whl", hash = "sha256:c53c6541bb53efdf08e49fa51160bf2d01bc6450a46a5d895cc88324c446b6bc" }]
+version = "0.2.9"
+source = { url = "https://arena-dl.aurabitcapital.space/sdk/aa_sdk-0.2.9-py3-none-any.whl" }
+wheels = [{ url = "https://arena-dl.aurabitcapital.space/sdk/aa_sdk-0.2.9-py3-none-any.whl", hash = "sha256:b7d167cedbbcb567d8fd41045d6be2d09964698e7262f6aafcde3f7c19ba46e9" }]
 
 [[package]]
 name = "my-arena-agent"
-version = "0.2.8"
+version = "0.2.9"
 source = { virtual = "." }
 dependencies = [{ name = "aa-sdk" }]
 
 [package.metadata]
-requires-dist = [{ name = "aa-sdk", url = "https://arena-dl.aurabitcapital.space/sdk/aa_sdk-0.2.8-py3-none-any.whl" }]
+requires-dist = [{ name = "aa-sdk", url = "https://arena-dl.aurabitcapital.space/sdk/aa_sdk-0.2.9-py3-none-any.whl" }]
