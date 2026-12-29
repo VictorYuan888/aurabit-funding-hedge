@@ -168,6 +168,12 @@ class Tests(unittest.TestCase):
         self.assertTrue(paper.usable(proxy, {BN: ref}, NOW))
         self.assertFalse(paper.usable(dict(proxy, price="101"), {BN: ref}, NOW))
 
+    def test_platform_precision_account(self):
+        s = snapshot(self.q)
+        s["account"]["equity"] = "9999928.3338815370201021160762813051496909755281487619"
+        s["account"]["peak"] = "10000000.0000000000000000000000000000000000000000000001"
+        self.assertEqual(len(paper.decide(s, self.sig)["targets"]), 2)
+
     def test_no_inferred_inverse_ticker(self):
         q = [quote("binance:" + k.upper() + "USDT", "0.002", "u:" + k) for k in ("soxl", "soxs")]
         self.sig["rates"] = {p["instrument"]: ["0.006"] * 3 for p in q}

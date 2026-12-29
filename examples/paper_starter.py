@@ -15,9 +15,8 @@ def amount(raw: str) -> Decimal:
     ):
         raise ValueError("invalid paper decimal")
     value = Decimal(raw)
-    with localcontext(prec=40):
-        if value.copy_abs() >= 10**18 or value != value.quantize(Decimal("1e-18")):
-            raise ValueError("paper decimal out of range")
+    if value.copy_abs() >= 10**18:
+        raise ValueError("paper decimal out of range")
     return value
 
 
