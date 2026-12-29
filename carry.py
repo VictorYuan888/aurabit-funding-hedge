@@ -8,6 +8,11 @@ import venue as P
 ZERO = D(0)
 BP = D(10000)
 DAY = 86400000
+SPOT_MIN_VOLUME = D("2000000")
+
+
+def spot_allowed(q):
+    return q.get("market") != "spot" or P.volume(q) >= SPOT_MIN_VOLUME
 
 
 def structures(book):
@@ -39,6 +44,8 @@ def eligible(q, now):
 def opportunity(pair, book, sig, now):
     a, b, dual = pair
     x, y = book[a], book[b]
+    if not spot_allowed(x) or not spot_allowed(y):
+        return None
     if (
         not eligible(x, now)
         or not eligible(y, now)
@@ -109,7 +116,11 @@ def decide(now, acc, book, sig, core_limit, exiting):
                 la, lb = P.live_rate(sig, book[a], now), P.live_rate(sig, book[b], now)
                 leave = rank and la is not None and lb is not None and la + lb <= 0
             else:
-                leave = P.should_exit(sig, now, book[b], book[a])
+                leave = (
+                    not spot_allowed(book[a])
+                    or not spot_allowed(book[b])
+                    or P.should_exit(sig, now, book[b], book[a])
+                )
             if leave:
                 size = max(qa * pa, qb * pb)
                 cut = max(size / 48, D(4_000_000) / (P.impact(book[a]) + P.impact(book[b])))

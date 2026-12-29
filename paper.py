@@ -206,7 +206,12 @@ def decide(s, sig):
             k: D(0)
             for u, g in groups.items()
             if u not in missing
-            and (u in closing or u in blocked or dd >= D(".022"))
+            and (
+                u in closing
+                or u in blocked
+                or dd >= D(".022")
+                or any(not carry.spot_allowed(book[k]) for k in g)
+            )
             and sum(g.values()) == 0
             for k in g
         }

@@ -14,7 +14,7 @@ BN, HL = "binance:BTCUSDT", "hyperliquid:BTC"
 SPOT = "binance:spot:BTCUSDT"
 
 
-def quote(k, rate="0", u="u:btc", px="100"):
+def quote(k, rate="0", u="u:btc", px="100", vol="50000000"):
     venue = k.split(":")[0]
     q = dict(
         instrument=k,
@@ -23,7 +23,7 @@ def quote(k, rate="0", u="u:btc", px="100"):
         price=px,
         price_source="datahub",
         as_of_ms=NOW - 50,
-        volume_24h_usd="50000000",
+        volume_24h_usd=vol,
         volume_end_ms=NOW - 5000,
         slippage_bps="1",
         fee_bps="5" if venue == "binance" else "4.5",
@@ -119,6 +119,22 @@ class Tests(unittest.TestCase):
         self.assertTrue(a == -b and 0 < b <= D(".04"))
         self.sig["asof_ms"] -= 36 * 24 * H
         self.assertFalse(paper.decide(s, self.sig)["targets"])
+
+    def test_thin_spot_migration(self):
+        thin = quote(SPOT, vol="1000000")
+        perp = quote(BN, "0.001")
+        self.sig.update(hours={BN: 8}, rates={BN: ["0.003"] * 3})
+        self.assertFalse(paper.decide(snapshot([perp, thin]), self.sig)["targets"])
+        old = [dict(instrument=BN, quantity="-10000"), dict(instrument=SPOT, quantity="10000")]
+        t = paper.decide(snapshot([perp, thin], old), self.sig)["targets"]
+        got = {p["instrument"]: D(p["quantity"]) for p in t}
+        self.assertTrue(D(-10000) < got[BN] < 0 < got[SPOT] < D(10000))
+        self.assertEqual(got[BN], -got[SPOT])
+        s = snapshot([perp, thin], old + [dict(instrument="binance:ETHUSDT", quantity="1", underlying="u:eth")])
+        s["reduce_only_required"] = True
+        r = paper.decide(s, self.sig)
+        self.assertTrue(r["reduce_only"])
+        self.assertEqual({p["instrument"]: p["quantity"] for p in r["targets"]}, {BN: "0", SPOT: "0"})
 
     def test_double_short(self):
         q = [

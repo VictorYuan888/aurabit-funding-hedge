@@ -17,9 +17,14 @@ Orders can fail; a target is not a guaranteed fill or drawdown bound.
 Core uses current forecast and the bundled historical funding averages, with
 cost-aware staged orders and exact platform underlying IDs. The explicitly
 listed inverse ETF pairs are equal-dollar double shorts, not guaranteed neutral.
-Ordinary pairs have equal quantities. Settlement trades require fresh forecasts
-on both venues for the same upcoming hour. The two books use distinct quantity
-precision: whole micro-units for core, finer non-micro quantities for events.
+Ordinary pairs have equal quantities. Crypto spot legs are treated as an
+availability risk as well as a carry source: new spot/perpetual entries require
+at least $2 million of reported 24-hour spot dollar volume, existing thinner
+spot pairs are reduced gradually, and supported reduce-only decisions close them
+rather than leaving the whole book frozen. Settlement trades require fresh
+forecasts on both venues for the same upcoming hour. The two books use distinct
+quantity precision: whole micro-units for core, finer non-micro quantities for
+events.
 An event pair is closed on the next successful decision; while exiting, no
 new spot buys are requested. Test exact position precision round-trip before
 activation; do not migrate arbitrary existing positions into this strategy.
