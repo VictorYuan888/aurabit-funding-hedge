@@ -69,15 +69,17 @@ class Tests(unittest.TestCase):
         self.sig = dict(asof_ms=NOW - 1000, rates={}, hours={})
 
     def test_new_process_exit(self):
-        first = run(snapshot(self.q))["targets"]
+        bn, hl = "binance:ZZZUSDT", "hyperliquid:ZZZ"
+        q = [quote(bn, "-0.01", "u:zzz"), quote(hl, "-0.001", "u:zzz")]
+        first = run(snapshot(q))["targets"]
         self.assertEqual(len(first), 2)
         a, b = [D(p["quantity"]) for p in first]
         self.assertTrue(a > 0 and a == -b and a % paper.V.Q)
-        s = snapshot(self.q, first)
+        s = snapshot(q, first)
         s["now_ms"] += H
-        for q in s["quotes"]:
-            q["as_of_ms"] += H
-            del q["funding_rate_predicted"]
+        for x in s["quotes"]:
+            x["as_of_ms"] += H
+            del x["funding_rate_predicted"]
         self.assertEqual(run(s)["targets"], [])
 
     def test_no_unknown_rate_or_unmatched_due(self):
