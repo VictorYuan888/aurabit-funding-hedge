@@ -101,19 +101,25 @@ def spreads(signals, short, long_quote):
     return [D(str(x)) - D(str(y)) for x, y in zip(a, b, strict=True)]
 
 
+FAST_EXIT_DAYS = D(2)
+
+
 def should_exit(signals, now, long_quote, short_quote):
     """近 3 日、7 日取高，若持有到期末的预计亏损仍大于平仓成本，则退出。"""
     row = spreads(signals, short_quote["instrument"], long_quote)
     latest_s = live_rate(signals, short_quote, now)
     latest_l = live_rate(signals, long_quote, now) if is_perp(long_quote) else D(0)
     latest = None if latest_s is None or latest_l is None else latest_s - latest_l
+    cost = leg_bps(short_quote) + leg_bps(long_quote)
+    if latest is not None and latest * BP * FAST_EXIT_DAYS + cost < 0:
+        return True
     if row is None or now - signals["asof_ms"] > HISTORY_FRESH_MS:
         return latest is not None and latest * BP < STALE_EXIT
     days = D(HOLD_DAYS)
     if signals.get("season_end_ms"):
         days = min(days, max(D(1), D(signals["season_end_ms"] - now) / 86_400_000))
     best = max(row[:2]) if latest is None else max(*row[:2], latest)
-    return best * BP * days + leg_bps(short_quote) + leg_bps(long_quote) < 0
+    return best * BP * days + cost < 0
 
 
 def holdings(account, book):
