@@ -209,7 +209,7 @@ def decide(s, sig):
             and (
                 u in closing
                 or u in blocked
-                or dd >= D(".022")
+                or dd >= carry.DD_HALVE
                 or any(not carry.spot_allowed(book[k]) for k in g)
             )
             and sum(g.values()) == 0
@@ -223,7 +223,7 @@ def decide(s, sig):
         active = {k: q for k, q in book.items() if q["underlying"] not in excluded}
         core = dict(acc, positions=[p for p in acc["positions"] if p["instrument"] in active])
         new = carry.decide(now, core, active, sig, CORE, bool(closing))
-        if dd < D(".015") and now + HOUR < sig.get("season_end_ms", now + 2 * HOUR):
+        if dd < carry.DD_STOP_NEW and now + HOUR < sig.get("season_end_ms", now + 2 * HOUR):
             locked = set(groups) | {book[k]["underlying"] for k in new}
             room = equity * TOTAL - sum(abs(v) * V.num(book[k], "price") for k, v in new.items())
             new.update(events(active, now, locked, room))

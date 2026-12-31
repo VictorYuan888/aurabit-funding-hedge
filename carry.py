@@ -9,6 +9,16 @@ ZERO = D(0)
 BP = D(10000)
 DAY = 86400000
 SPOT_MIN_VOLUME = D("2000000")
+# Aggressive risk tiers: stop adding at 2.0%, halve at 2.5%, exit at 2.8%.
+# The platform elimination line is a strict 3% drawdown.
+DD_STOP_NEW = D(".020")
+DD_HALVE = D(".025")
+DD_EXIT = D(".028")
+# Funding estimator weights: live prediction 50%, trailing 3-day mean 50%.
+# High-carry instruments show strong hourly persistence (autocorr 0.6-0.8),
+# but thin stock tokens are noisy (0.3), so a single live print never dominates.
+LIVE_W = D("0.5")
+WEEK_W = D("0.5")
 
 
 def spot_allowed(q):
@@ -63,14 +73,14 @@ def opportunity(pair, book, sig, now):
     if wa is None or wb is None or live_a is None or live_b is None:
         return None
     current = (live_a + sy * live_b) * BP
-    week = (D(str(wa[1])) + sy * D(str(wb[1]))) * BP
+    week = (D(str(wa[0])) + sy * D(str(wb[0]))) * BP
     if current <= 0:
         return None
     fees = P.leg_bps(x) + P.leg_bps(y)
     days = min(D(28), D(sig.get("season_end_ms", now + 28 * DAY) - now) / DAY)
     if days <= 0:
         return None
-    income = min(current, week) - (1 if dual else 0)
+    income = LIVE_W * current + WEEK_W * week - (1 if dual else 0)
     edge = income - 2 * fees / days
     if edge <= 0:
         return None
@@ -94,11 +104,11 @@ def decide(now, acc, book, sig, core_limit, exiting):
             held[a, b, d] = tuple(-groups[book[k]["underlying"]][k] for k in (a, b))
     if sum(map(len, groups.values())) != 2 * len(held):
         raise ValueError("unsupported legacy or unpaired holding")
-    if dd >= D(".026"):
+    if dd >= DD_EXIT:
         return {}
     # Frozen history can veto but never replace a live forecast.
     fresh = 0 <= now - sig["asof_ms"] <= 35 * DAY
-    rank = now % DAY < 3600000 or not held
+    rank = True
     locked, targets = set(), {}
     prices = {k: P.num(q, "price") for k, q in book.items()}
     used = ZERO
@@ -109,7 +119,7 @@ def decide(now, acc, book, sig, core_limit, exiting):
         if dual and rank:
             level = min(qa * pa, qb * pb)
             qa, qb = level / pa, level / pb
-        if dd >= D(".022") or (not dual and abs(pa / pb - 1) > D(".06")):
+        if dd >= DD_HALVE or (not dual and abs(pa / pb - 1) > D(".06")):
             qa, qb = qa / 2, qb / 2
         else:
             if dual:
@@ -129,7 +139,7 @@ def decide(now, acc, book, sig, core_limit, exiting):
         targets[pair] = (qa, qb)
         used += qa * pa + qb * pb
     chunks = []
-    if fresh and dd < D(".015"):
+    if fresh and dd < DD_STOP_NEW:
         for pair in structures(book) if rank else held:
             a, b, dual = pair
             if pair not in held and any(book[k]["underlying"] in locked for k in (a, b)):
