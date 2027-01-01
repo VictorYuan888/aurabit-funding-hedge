@@ -14,11 +14,13 @@ SPOT_MIN_VOLUME = D("2000000")
 DD_STOP_NEW = D(".020")
 DD_HALVE = D(".025")
 DD_EXIT = D(".028")
-# Funding estimator weights: live prediction 50%, trailing 3-day mean 50%.
-# High-carry instruments show strong hourly persistence (autocorr 0.6-0.8),
-# but thin stock tokens are noisy (0.3), so a single live print never dominates.
-LIVE_W = D("0.5")
-WEEK_W = D("0.5")
+# Entry income uses trailing spreads only: the lesser of the 3-day and 7-day
+# mean. Live predictions never justify an entry. Practice-round evidence:
+# live-spike entries (MINIMAX/ZHIPU/BANANA) faded within hours and the
+# round-trip cost ~12.6 bp dwarfed the captured funding, while structural
+# premiums (stock-token perp shorts) persist for weeks, so waiting for
+# trailing confirmation costs little and noise spikes never trigger entries.
+# The live spread still gates entry timing below (never enter an active bleed).
 
 
 def spot_allowed(q):
@@ -74,13 +76,14 @@ def opportunity(pair, book, sig, now):
         return None
     current = (live_a + sy * live_b) * BP
     week = (D(str(wa[0])) + sy * D(str(wb[0]))) * BP
+    week7 = (D(str(wa[1])) + sy * D(str(wb[1]))) * BP
     if current <= 0:
         return None
     fees = P.leg_bps(x) + P.leg_bps(y)
     days = min(D(28), D(sig.get("season_end_ms", now + 28 * DAY) - now) / DAY)
     if days <= 0:
         return None
-    income = LIVE_W * current + WEEK_W * week - (1 if dual else 0)
+    income = min(week, week7) - (1 if dual else 0)
     edge = income - 2 * fees / days
     if edge <= 0:
         return None
