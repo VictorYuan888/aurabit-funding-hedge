@@ -53,17 +53,36 @@ def eligible(q, now):
     return now // DAY == stamp // DAY and stamp <= now and P.volume(q) > 0 and P.openable(q, ZERO)
 
 
-def stock_closed(q):
-    """ibkr legs priced off a proxy mean the stock session is closed.
+US_HOLIDAYS_2027 = {20270101, 20270118}
 
-    Practice-round incident 2027-01-01 (US holiday): any decision batch that
-    increases an ibkr position while closed is rejected wholesale as
-    invalid_target with issue stock_session, which also blocks every exit in
-    the same batch. Reductions stay legal, so entries/top-ups are the only
-    thing that must be gated here. The season started on a Saturday, so the
-    first weekend would have been fully paralyzed without this gate.
+
+def ibkr_session_open(now):
+    """Time gate for increasing ibkr stock legs.
+
+    Practice-round incident 2027-01-01: mid-holiday the platform activated
+    stock_session enforcement — any decision batch that increases an ibkr
+    position while the US stock session is closed is rejected wholesale as
+    invalid_target, which also blocks every exit in the same batch (the book
+    was paralyzed for 11 hours during a funding regime flip). Reductions stay
+    legal at all times, so entries/top-ups are the only thing gated here.
+
+    No market-data signal exists (ibkr legs are permanently price_source
+    'proxy', open or closed), so gate on time: allow increases only during US
+    regular hours 14:45-20:45 UTC Monday-Friday, minus season holidays. The
+    15-minute buffers cover enforcement boundary uncertainty. Overnight and
+    extended-hours trading was possible before the enforcement patch, but its
+    current status is unknown — the conservative regular-hours window costs at
+    most opportunity, never paralysis.
     """
-    return q.get("venue") == "ibkr" and q.get("price_source") == "proxy"
+    import datetime
+
+    dt = datetime.datetime.fromtimestamp(now / 1000, datetime.timezone.utc)
+    if dt.weekday() > 4:
+        return False
+    if int(dt.strftime("%Y%m%d")) in US_HOLIDAYS_2027:
+        return False
+    minutes = dt.hour * 60 + dt.minute
+    return 14 * 60 + 45 <= minutes <= 20 * 60 + 45
 
 
 def opportunity(pair, book, sig, now):
@@ -71,7 +90,7 @@ def opportunity(pair, book, sig, now):
     x, y = book[a], book[b]
     if not spot_allowed(x) or not spot_allowed(y):
         return None
-    if stock_closed(x) or stock_closed(y):
+    if (x.get("venue") == "ibkr" or y.get("venue") == "ibkr") and not ibkr_session_open(now):
         return None
     if (
         not eligible(x, now)
