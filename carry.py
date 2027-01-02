@@ -53,10 +53,25 @@ def eligible(q, now):
     return now // DAY == stamp // DAY and stamp <= now and P.volume(q) > 0 and P.openable(q, ZERO)
 
 
+def stock_closed(q):
+    """ibkr legs priced off a proxy mean the stock session is closed.
+
+    Practice-round incident 2027-01-01 (US holiday): any decision batch that
+    increases an ibkr position while closed is rejected wholesale as
+    invalid_target with issue stock_session, which also blocks every exit in
+    the same batch. Reductions stay legal, so entries/top-ups are the only
+    thing that must be gated here. The season started on a Saturday, so the
+    first weekend would have been fully paralyzed without this gate.
+    """
+    return q.get("venue") == "ibkr" and q.get("price_source") == "proxy"
+
+
 def opportunity(pair, book, sig, now):
     a, b, dual = pair
     x, y = book[a], book[b]
     if not spot_allowed(x) or not spot_allowed(y):
+        return None
+    if stock_closed(x) or stock_closed(y):
         return None
     if (
         not eligible(x, now)
